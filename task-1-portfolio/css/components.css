@@ -966,3 +966,262 @@
   background-color: var(--accent-soft);
   color: var(--accent);
 }
+
+/* ==========================================================================
+   Task 1 Theme: Parallax Storytelling & Kinetic Typography
+   ========================================================================== */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 90;
+  width: 100%;
+  height: 3px;
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-progress, 0));
+  background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+  pointer-events: none;
+}
+
+.parallax-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.parallax-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+  opacity: 0.45;
+  will-change: transform;
+}
+
+.parallax-orb-a {
+  top: 8%;
+  left: -6%;
+  width: 22rem;
+  height: 22rem;
+  background: radial-gradient(circle, var(--accent-soft), transparent 70%);
+  transform: translate3d(0, calc(var(--scroll-y, 0) * -0.12px), 0);
+}
+
+.parallax-orb-b {
+  top: 42%;
+  right: -8%;
+  width: 26rem;
+  height: 26rem;
+  background: radial-gradient(circle, var(--bg-glow-2), transparent 70%);
+  transform: translate3d(0, calc(var(--scroll-y, 0) * 0.08px), 0);
+}
+
+.parallax-grid-plane {
+  position: absolute;
+  inset: -15% 0;
+  background-image:
+    linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+  background-size: 4rem 4rem;
+  mask-image: radial-gradient(circle at 50% 30%, black 15%, transparent 78%);
+  opacity: 0.25;
+  transform: translate3d(0, calc(var(--scroll-y, 0) * -0.05px), 0);
+}
+
+.kinetic-title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.05em;
+}
+
+.kinetic-line {
+  display: block;
+  overflow: hidden;
+}
+
+.kinetic-word {
+  display: inline-block;
+  animation: kinetic-rise 780ms var(--ease-standard) both;
+}
+
+.kinetic-line:nth-child(2) .kinetic-word {
+  animation-delay: 130ms;
+}
+
+.text-accent-kinetic {
+  background: linear-gradient(
+    110deg,
+    var(--accent) 0%,
+    var(--accent-secondary) 45%,
+    var(--accent) 90%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation:
+    kinetic-rise 780ms var(--ease-standard) 130ms both,
+    kinetic-shimmer 6s linear infinite;
+}
+
+.kinetic-role-highlight {
+  display: inline-block;
+  color: var(--accent);
+  font-weight: 700;
+  transition: opacity 220ms var(--ease-standard), transform 220ms var(--ease-standard);
+}
+
+.kinetic-role-highlight.is-switching {
+  opacity: 0;
+  transform: translateY(-0.35rem);
+}
+
+@keyframes kinetic-rise {
+  from {
+    opacity: 0;
+    transform: translateY(105%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes kinetic-shimmer {
+  to {
+    background-position: 220% center;
+  }
+}
+
+/* Marquee Ticker */
+.kinetic-marquee {
+  overflow: hidden;
+  border-block: 1px solid var(--border-subtle);
+  background-color: var(--bg-elevated);
+  padding-block: 0.85rem;
+}
+
+.marquee-track {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  width: max-content;
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 1.8vw, 1.2rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  animation: marquee-scroll 26s linear infinite;
+}
+
+.kinetic-marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Storytelling Chapters & Parallax Watermark */
+.story-chapter {
+  position: relative;
+  overflow: hidden;
+}
+
+.story-chapter > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.chapter-watermark {
+  position: absolute;
+  top: 0.5rem;
+  right: 1rem;
+  z-index: 0;
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 16vw, 11rem);
+  font-weight: 700;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  color: var(--accent);
+  opacity: 0.06;
+  pointer-events: none;
+  user-select: none;
+  transform: translate3d(0, calc(var(--scroll-y, 0) * -0.025px), 0);
+}
+
+@media (min-width: 64rem) {
+  .hero-panel {
+    transform: translate3d(0, calc(var(--scroll-y, 0) * -0.045px), 0);
+    will-change: transform;
+  }
+}
+
+/* Scroll Reveal Animations */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(1.25rem);
+  transition:
+    opacity 540ms var(--ease-standard),
+    transform 540ms var(--ease-standard);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-item.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Interactive Card Pointer Glow & Subtle Tilt */
+[data-tilt] {
+  transform-style: preserve-3d;
+  transition: transform 240ms var(--ease-standard), box-shadow 240ms var(--ease-standard);
+}
+
+.project-card {
+  position: relative;
+}
+
+.project-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    260px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    var(--accent-soft),
+    transparent 70%
+  );
+  transition: opacity 220ms var(--ease-standard);
+}
+
+.project-card:hover::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kinetic-word,
+  .text-accent-kinetic,
+  .marquee-track {
+    animation: none !important;
+  }
+
+  .parallax-orb,
+  .parallax-grid-plane,
+  .chapter-watermark,
+  .hero-panel {
+    transform: none !important;
+  }
+
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

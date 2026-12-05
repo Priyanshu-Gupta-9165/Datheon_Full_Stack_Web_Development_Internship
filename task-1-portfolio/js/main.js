@@ -189,6 +189,118 @@ function bootstrapPortfolio() {
   initSkillFilters();
   renderProjects(modalController);
   initCopyEmail();
+  initKineticAndParallax();
+}
+
+/**
+ * Progressive parallax scroll depth, reading progress bar, kinetic role ticker,
+ * scroll-triggered chapter reveals, and interactive card pointer effects.
+ */
+function initKineticAndParallax() {
+  const prefersReduced =
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Scroll-linked CSS custom properties (--scroll-y, --scroll-progress)
+  if (!prefersReduced && typeof window.requestAnimationFrame === "function") {
+    let ticking = false;
+    const updateScrollVars = () => {
+      const y = window.scrollY || 0;
+      const docHeight =
+        (document.documentElement?.scrollHeight || 1) - (window.innerHeight || 1);
+      const progress = docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0;
+      document.documentElement.style.setProperty("--scroll-y", y.toFixed(1));
+      document.documentElement.style.setProperty("--scroll-progress", progress.toFixed(4));
+      ticking = false;
+    };
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          window.requestAnimationFrame(updateScrollVars);
+          ticking = true;
+        }
+      },
+      { passive: true },
+    );
+    updateScrollVars();
+  }
+
+  // Kinetic Role Phrase Cycling
+  const roleEl = document.getElementById("kinetic-role");
+  const roles = [
+    "Full-Stack Development",
+    "Responsive UI Architecture",
+    "Applied Machine Learning",
+    "Interactive Web Systems",
+  ];
+  if (roleEl && !prefersReduced && typeof window.setInterval === "function") {
+    let idx = 0;
+    window.setInterval(() => {
+      idx = (idx + 1) % roles.length;
+      roleEl.classList.add("is-switching");
+      window.setTimeout(() => {
+        roleEl.textContent = roles[idx];
+        roleEl.classList.remove("is-switching");
+      }, 220);
+    }, 3200);
+  }
+
+  // Scroll-Reveal Choreography via IntersectionObserver
+  const revealTargets = Array.from(
+    document.querySelectorAll(
+      ".section-header, .highlight-card, .skill-card, .project-card, .contact-card",
+    ),
+  );
+  if (
+    !prefersReduced &&
+    "IntersectionObserver" in window &&
+    revealTargets.length > 0
+  ) {
+    revealTargets.forEach((el, index) => {
+      el.classList.add("reveal-item");
+      el.style.setProperty("--reveal-delay", `${(index % 4) * 70}ms`);
+    });
+
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-revealed");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 },
+    );
+
+    revealTargets.forEach((el) => revealObserver.observe(el));
+  }
+
+  // Interactive Pointer Spotlight & Subtle 3D Tilt on Desktop
+  if (!prefersReduced) {
+    document.querySelectorAll(".project-card").forEach((card) => {
+      card.addEventListener("pointermove", (event) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mouse-x", `${event.clientX - rect.left}px`);
+        card.style.setProperty("--mouse-y", `${event.clientY - rect.top}px`);
+      });
+    });
+
+    document.querySelectorAll("[data-tilt]").forEach((card) => {
+      card.addEventListener("pointermove", (event) => {
+        if (window.innerWidth < 1024) return;
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - 0.5;
+        const y = (event.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg)`;
+      });
+      card.addEventListener("pointerleave", () => {
+        card.style.transform = "";
+      });
+    });
+  }
 }
 
 if (document.readyState === "loading") {

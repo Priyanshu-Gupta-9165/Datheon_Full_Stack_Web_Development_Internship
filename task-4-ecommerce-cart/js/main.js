@@ -123,6 +123,12 @@ function bootstrapStorefront() {
     const added = store.addItem(productId);
     if (added) {
       notifyToast(`Added "${added.title}" to cart.`);
+      const badge = document.getElementById("cart-badge");
+      if (badge) {
+        badge.classList.remove("is-bumping");
+        void badge.offsetWidth;
+        badge.classList.add("is-bumping");
+      }
     }
   });
 

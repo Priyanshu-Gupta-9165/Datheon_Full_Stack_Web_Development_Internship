@@ -42,6 +42,13 @@
   align-content: start;
 }
 
+.main-content > *,
+.product-grid > *,
+.catalog-toolbar > *,
+.search-sort-controls > * {
+  min-width: 0;
+}
+
 .store-hero {
   display: flex;
   flex-direction: column;

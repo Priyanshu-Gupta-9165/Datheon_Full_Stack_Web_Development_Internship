@@ -42,6 +42,13 @@
   align-content: start;
 }
 
+.main-content > *,
+.stats-grid > *,
+.workspace-grid > *,
+.form-row > * {
+  min-width: 0;
+}
+
 .overview-header {
   display: flex;
   flex-direction: column;

@@ -12,9 +12,11 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-height) + 1rem);
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
+  position: relative;
   margin: 0;
   min-height: 100vh;
   font-family: var(--font-sans);
@@ -29,7 +31,7 @@ body {
   transition:
     background-color var(--duration-base) var(--ease-standard),
     color var(--duration-base) var(--ease-standard);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body.modal-open {

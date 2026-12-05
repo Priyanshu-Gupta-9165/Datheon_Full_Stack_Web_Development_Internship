@@ -762,3 +762,137 @@
 .footer-task-links a:hover {
   color: var(--accent);
 }
+
+/* ==========================================================================
+   Task 2 Brutalist Theme Overrides & Interactive Detents
+   ========================================================================== */
+.suite-link.is-current {
+  border-color: var(--border-strong);
+  background-color: var(--accent);
+  color: var(--accent-ink);
+}
+.site-header {
+  border-bottom: 2px solid var(--border-strong);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.suite-bar {
+  border-bottom: 2px solid var(--border-strong);
+}
+
+.brand-mark,
+.icon-btn,
+.btn,
+.stat-card,
+.panel,
+.field-input,
+.filter-tab,
+.task-item,
+.task-checkbox,
+.task-action-btn,
+.meta-pill,
+.suite-link,
+.edit-modal,
+.empty-state {
+  border-width: 2px;
+  border-color: var(--border-strong);
+  border-radius: 0;
+}
+
+.brand-title,
+.page-title,
+.panel-title,
+.modal-title {
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.stat-card,
+.panel {
+  box-shadow: var(--shadow-sm);
+}
+
+.btn:hover:not(:disabled),
+.task-action-btn:hover,
+.icon-btn:hover,
+.suite-link:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--accent);
+}
+
+.btn:active:not(:disabled),
+.task-action-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.task-item {
+  border-left-width: 6px;
+  border-left-color: var(--accent);
+  box-shadow: 3px 3px 0 var(--border-subtle);
+  animation: brutal-enter 220ms var(--ease-standard) both;
+  transition:
+    transform var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.task-item:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--accent);
+}
+
+.task-item.is-completed {
+  border-left-color: var(--success);
+  opacity: 0.78;
+}
+
+.progress-track {
+  height: 0.85rem;
+  border: 2px solid var(--border-strong);
+}
+
+.progress-fill {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--accent),
+    var(--accent) 8px,
+    var(--accent-strong) 8px,
+    var(--accent-strong) 16px
+  );
+  background-size: 22.6px 22.6px;
+  animation: brutal-stripes 1.2s linear infinite;
+}
+
+.edit-modal {
+  border: 3px solid var(--border-strong);
+  box-shadow: var(--shadow-modal);
+}
+
+@keyframes brutal-enter {
+  from {
+    opacity: 0;
+    transform: translate(-6px, 6px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes brutal-stripes {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 22.6px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .task-item,
+  .progress-fill {
+    animation: none !important;
+  }
+}

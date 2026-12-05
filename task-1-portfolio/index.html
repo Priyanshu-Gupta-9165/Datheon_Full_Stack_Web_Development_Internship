@@ -47,6 +47,12 @@
   <link rel="stylesheet" href="./css/components.css" />
 </head>
 <body>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  <div class="parallax-backdrop" aria-hidden="true">
+    <span class="parallax-orb parallax-orb-a"></span>
+    <span class="parallax-orb parallax-orb-b"></span>
+    <span class="parallax-grid-plane"></span>
+  </div>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- Header & Navigation Landmark -->
@@ -170,12 +176,15 @@
             <span>Open to SWE Roles &amp; Internships &middot; Varanasi, India</span>
           </p>
 
-          <h1 id="hero-title" class="hero-title">
-            Priyanshu <span class="text-accent">Gupta</span>
+          <h1 id="hero-title" class="hero-title kinetic-title">
+            <span class="kinetic-line"><span class="kinetic-word">Priyanshu</span></span>
+            <span class="kinetic-line"><span class="kinetic-word text-accent-kinetic">Gupta</span></span>
           </h1>
 
           <p class="hero-role">
-            Software Engineer &mdash; Full-Stack Development &amp; Data Science
+            Software Engineer &mdash;
+            <span id="kinetic-role" class="kinetic-role-highlight">Full-Stack Development</span>
+            &amp; Data Science
           </p>
 
           <p class="hero-summary">
@@ -262,7 +271,7 @@
 
         <!-- Architectural Developer Snapshot Card -->
         <aside class="hero-panel" aria-label="Developer profile snapshot">
-          <div class="snapshot-card">
+          <div class="snapshot-card" data-tilt>
             <div class="snapshot-header">
               <div class="window-dots" aria-hidden="true">
                 <span></span>
@@ -306,8 +315,35 @@
       </div>
     </section>
 
+    <!-- Kinetic Stack Marquee Ribbon -->
+    <div class="kinetic-marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>FULL-STACK ARCHITECTURE</span>
+        <span>&bull;</span>
+        <span>KINETIC UI ENGINEERING</span>
+        <span>&bull;</span>
+        <span>PYTHON &amp; SCIKIT-LEARN</span>
+        <span>&bull;</span>
+        <span>REACT &amp; NODE.JS</span>
+        <span>&bull;</span>
+        <span>SQL &amp; REST APIS</span>
+        <span>&bull;</span>
+        <span>FULL-STACK ARCHITECTURE</span>
+        <span>&bull;</span>
+        <span>KINETIC UI ENGINEERING</span>
+        <span>&bull;</span>
+        <span>PYTHON &amp; SCIKIT-LEARN</span>
+        <span>&bull;</span>
+        <span>REACT &amp; NODE.JS</span>
+        <span>&bull;</span>
+        <span>SQL &amp; REST APIS</span>
+        <span>&bull;</span>
+      </div>
+    </div>
+
     <!-- About Me Section -->
-    <section id="about" class="section" aria-labelledby="about-title">
+    <section id="about" class="section story-chapter" aria-labelledby="about-title">
+      <span class="chapter-watermark" aria-hidden="true">01</span>
       <div class="container">
         <div class="section-header">
           <p class="section-eyebrow">01 / About Me</p>
@@ -373,7 +409,8 @@
     </section>
 
     <!-- Skills Grid Section -->
-    <section id="skills" class="section section-alt" aria-labelledby="skills-title">
+    <section id="skills" class="section section-alt story-chapter" aria-labelledby="skills-title">
+      <span class="chapter-watermark" aria-hidden="true">02</span>
       <div class="container">
         <div class="section-header section-header-row">
           <div>
@@ -463,7 +500,8 @@
     </section>
 
     <!-- Featured Projects Section -->
-    <section id="projects" class="section" aria-labelledby="projects-title">
+    <section id="projects" class="section story-chapter" aria-labelledby="projects-title">
+      <span class="chapter-watermark" aria-hidden="true">03</span>
       <div class="container">
         <div class="section-header">
           <p class="section-eyebrow">03 / Featured Work</p>
@@ -488,7 +526,8 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="section section-alt" aria-labelledby="contact-title">
+    <section id="contact" class="section section-alt story-chapter" aria-labelledby="contact-title">
+      <span class="chapter-watermark" aria-hidden="true">04</span>
       <div class="container">
         <div class="contact-layout">
           <div class="contact-intro">

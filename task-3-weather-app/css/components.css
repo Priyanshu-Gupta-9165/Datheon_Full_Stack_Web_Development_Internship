@@ -162,10 +162,10 @@
   margin-bottom: var(--space-1);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--accent);
+  color: var(--accent-secondary);
 }
 
 .page-title {
@@ -434,10 +434,11 @@
   padding: 0.2rem 0.6rem;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-subtle);
-  background-color: var(--bg-elevated);
+  background-color: var(--bg-surface);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
-  color: var(--accent);
+  font-weight: 600;
+  color: var(--text-primary);
 }
 
 .obs-time {
@@ -453,6 +454,7 @@
 
 .current-temp-block {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-4);
 }
@@ -591,7 +593,8 @@
 .hourly-rain {
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  color: var(--accent);
+  font-weight: 600;
+  color: var(--accent-secondary);
 }
 
 .daily-card {
@@ -642,7 +645,8 @@
 .daily-precip {
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  color: var(--accent);
+  font-weight: 600;
+  color: var(--accent-secondary);
 }
 
 /* Footer */
@@ -722,4 +726,143 @@
 
 .footer-task-links a:hover {
   color: var(--accent);
+}
+
+/* ==========================================================================
+   Task 3 Neubrutalism Theme Overrides & Weather Motion
+   ========================================================================== */
+.suite-bar {
+  border-bottom: 3px solid var(--border-strong);
+  background-color: var(--bg-surface);
+}
+
+.suite-link {
+  border: 2px solid var(--border-strong);
+  box-shadow: 2px 2px 0 var(--shadow-ink);
+}
+
+.suite-link:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--shadow-ink);
+}
+
+.suite-link.is-current {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--border-strong);
+}
+
+.brand-mark,
+.icon-btn,
+.unit-switch,
+.header-link,
+.search-panel,
+.panel,
+.search-input,
+.btn,
+.recent-chip,
+.loading-banner,
+.error-banner,
+.metric-card,
+.submetric-pill,
+.hourly-card,
+.daily-card,
+.mono-badge,
+.api-pill {
+  border: 2.5px solid var(--border-strong);
+}
+
+.search-panel,
+.panel,
+.metric-card,
+.error-banner,
+.loading-banner {
+  box-shadow: var(--shadow-md);
+}
+
+.btn,
+.icon-btn,
+.recent-chip,
+.hourly-card,
+.daily-card,
+.submetric-pill {
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.btn:hover:not(:disabled),
+.icon-btn:hover,
+.recent-chip:hover,
+.hourly-card:hover,
+.daily-card:hover,
+.metric-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--shadow-ink);
+}
+
+.btn:active:not(:disabled),
+.recent-chip:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--shadow-ink);
+}
+
+.current-card {
+  background: var(--nb-card-hero);
+}
+
+.metric-card:nth-child(1) { background-color: var(--nb-tile-1); }
+.metric-card:nth-child(2) { background-color: var(--nb-tile-2); }
+.metric-card:nth-child(3) { background-color: var(--nb-tile-3); }
+.metric-card:nth-child(4) { background-color: var(--nb-tile-4); }
+.metric-card:nth-child(5) { background-color: var(--nb-tile-5); }
+.metric-card:nth-child(6) { background-color: var(--nb-tile-6); }
+
+.api-pill {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.recent-chip.is-active {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.current-icon svg {
+  animation: wx-float 3.4s ease-in-out infinite;
+}
+
+.hourly-card,
+.daily-card {
+  animation: nb-pop 280ms var(--ease-standard) both;
+}
+
+@keyframes wx-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes nb-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .current-icon svg,
+  .hourly-card,
+  .daily-card {
+    animation: none !important;
+  }
 }

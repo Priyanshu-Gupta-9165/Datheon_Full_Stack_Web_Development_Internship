@@ -130,7 +130,7 @@
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   background-color: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--text-xs);
   font-weight: 700;
   cursor: pointer;
@@ -937,5 +937,180 @@
 
 .footer-task-links a:hover {
   color: var(--accent);
+}
+
+/* ==========================================================================
+   Task 4 Memphis Design Overrides & Playful Animations
+   ========================================================================== */
+.store-toast,
+.btn-link,
+.qty-btn:hover,
+.promo-feedback:not(.is-error),
+.confirm-ref,
+.summary-total dd,
+.header-link:hover,
+.btn-ghost:hover,
+.suite-link:hover,
+.footer-task-links a:hover {
+  color: var(--accent-text);
+}
+
+.site-header {
+  border-bottom: 3px solid var(--border-strong);
+}
+
+.suite-bar {
+  border-bottom: 3px solid var(--border-strong);
+  background-color: var(--bg-surface);
+}
+
+.suite-link {
+  border: 2px solid var(--border-strong);
+  box-shadow: 2px 2px 0 var(--memphis-cyan);
+}
+
+.suite-link.is-current {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 3px 3px 0 var(--accent-secondary);
+}
+
+.eyebrow {
+  color: var(--accent-secondary);
+}
+
+.store-hero {
+  position: relative;
+  overflow: hidden;
+  border: 3px solid var(--border-strong);
+  box-shadow: var(--shadow-md);
+  background: var(--bg-surface);
+}
+
+.memphis-hero-art {
+  position: absolute;
+  top: 0.65rem;
+  right: 1rem;
+  width: 7.5rem;
+  opacity: 0.9;
+  pointer-events: none;
+  animation: memphis-bob 4.5s ease-in-out infinite;
+}
+
+.store-hero-copy,
+.store-hero-meta {
+  position: relative;
+  z-index: 1;
+}
+
+.meta-chip,
+.filter-pill,
+.field-input,
+.btn,
+.icon-btn,
+.cart-trigger-btn,
+.product-card,
+.empty-catalog,
+.cart-item,
+.order-confirmation {
+  border: 2.5px solid var(--border-strong);
+}
+
+.product-card {
+  box-shadow: 5px 5px 0 var(--accent-secondary);
+  animation: memphis-pop 320ms var(--ease-standard) both;
+}
+
+.product-card:nth-child(3n + 2) {
+  box-shadow: 5px 5px 0 var(--memphis-mint);
+}
+
+.product-card:nth-child(3n) {
+  box-shadow: 5px 5px 0 var(--accent);
+}
+
+.product-card:hover {
+  transform: translate(-3px, -4px) rotate(-0.4deg);
+  box-shadow: 8px 8px 0 var(--memphis-cyan);
+}
+
+.btn,
+.filter-pill,
+.cart-trigger-btn {
+  box-shadow: 3px 3px 0 var(--border-strong);
+}
+
+.btn:hover:not(:disabled),
+.filter-pill:hover,
+.cart-trigger-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--border-strong);
+}
+
+.btn:active:not(:disabled),
+.cart-trigger-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.cart-badge.is-bumping {
+  animation: badge-bump 360ms var(--ease-standard);
+}
+
+.cart-drawer {
+  border-left: 3px solid var(--border-strong);
+  box-shadow: var(--shadow-drawer);
+}
+
+.in-cart-pill {
+  background-color: var(--memphis-mint);
+  color: #0b0f17;
+  border: 1.5px solid var(--border-strong);
+}
+
+.confirm-badge {
+  border: 2px solid var(--border-strong);
+  animation: badge-bump 420ms var(--ease-standard);
+}
+
+@keyframes memphis-bob {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(2deg);
+  }
+}
+
+@keyframes memphis-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes badge-bump {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.35) rotate(-6deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@media (max-width: 47.99rem) {
+  .memphis-hero-art {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .memphis-hero-art,
+  .product-card,
+  .cart-badge.is-bumping,
+  .confirm-badge {
+    animation: none !important;
+  }
 }
 

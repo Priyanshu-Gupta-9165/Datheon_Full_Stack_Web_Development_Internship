@@ -11,6 +11,14 @@
   margin-inline: auto;
 }
 
+.hero-grid > *,
+.about-grid > *,
+.skills-grid > *,
+.projects-grid > *,
+.contact-layout > * {
+  min-width: 0;
+}
+
 .section {
   padding-block: var(--space-16);
 }
