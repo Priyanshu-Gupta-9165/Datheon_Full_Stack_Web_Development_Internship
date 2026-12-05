@@ -4,11 +4,6 @@ on:
   push:
     branches:
       - main
-    paths:
-      - "task-1-portfolio/**"
-      - "task-2-task-manager/**"
-      - "task-3-weather-app/**"
-      - ".github/workflows/deploy-task-1.yml"
   workflow_dispatch:
 
 permissions:
