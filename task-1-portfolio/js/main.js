@@ -73,7 +73,18 @@ function createProjectCard(project, onOpenModal) {
   repoLink.textContent = "GitHub";
   repoLink.setAttribute("aria-label", `Open ${project.title} on GitHub`);
 
-  actions.append(detailsBtn, repoLink);
+  actions.append(detailsBtn);
+
+  if (project.liveUrl) {
+    const liveLink = document.createElement("a");
+    liveLink.className = "project-ext-link";
+    liveLink.href = project.liveUrl;
+    liveLink.textContent = "Live";
+    liveLink.setAttribute("aria-label", `Open live demo for ${project.title}`);
+    actions.append(liveLink);
+  }
+
+  actions.append(repoLink);
   body.append(title, summary, stackList, actions);
   card.append(banner, body);
 

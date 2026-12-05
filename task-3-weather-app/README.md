@@ -1,6 +1,6 @@
 # Atmosphere — Real-Time Weather Forecast & Climate Telemetry (Task 3)
 
-Task 3 (Advanced Features) deliverable for the **DATHEON Full-Stack Web Development Internship** (**ID:** `DT-2026-DLU7N`), built by **Priyanshu (Anshu) Gupta**.
+Task 3 (Advanced Features) deliverable for the **DATHEON Full-Stack Web Development Internship** (**ID:** `DT-2026-DLU7N`), built by **Priyanshu Gupta**.
 
 ## Live Links
 

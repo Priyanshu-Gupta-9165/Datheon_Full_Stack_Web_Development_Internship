@@ -1,6 +1,6 @@
 # Personal Developer Portfolio & Project Showcase (Task 1)
 
-Week 1 baseline deliverable for the **DATHEON Full-Stack Web Development Internship** (**ID:** `DT-2026-DLU7N`), engineered by **Priyanshu (Anshu) Gupta**.
+Week 1 baseline deliverable for the **DATHEON Full-Stack Web Development Internship** (**ID:** `DT-2026-DLU7N`), engineered by **Priyanshu Gupta**.
 
 ## Live Links
 

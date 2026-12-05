@@ -1,6 +1,6 @@
 # TaskFlow — Dynamic Task Manager & Productivity Tracker (Task 2)
 
-Task 2 (Core Engineering) deliverable for the **DATHEON Full-Stack Web Development Internship** (**ID:** `DT-2026-DLU7N`), built by **Priyanshu (Anshu) Gupta**.
+Task 2 (Core Engineering) deliverable for the **DATHEON Full-Stack Web Development Internship** (**ID:** `DT-2026-DLU7N`), built by **Priyanshu Gupta**.
 
 ## Live Links
 

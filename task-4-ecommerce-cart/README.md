@@ -1,6 +1,6 @@
 # DevGear Store — E-Commerce Catalog & Shopping Cart (Task 4)
 
-Task 4 deliverable for the **DATHEON Full-Stack Web Development Internship** (**ID:** `DT-2026-DLU7N`), built by **Priyanshu (Anshu) Gupta**.
+Task 4 deliverable for the **DATHEON Full-Stack Web Development Internship** (**ID:** `DT-2026-DLU7N`), built by **Priyanshu Gupta**.
 
 ## Live Links
 
@@ -17,7 +17,7 @@ Task 4 deliverable for the **DATHEON Full-Stack Web Development Internship** (**
 ## Key Features
 
 - **Product Discovery:** Responsive grid of 8 curated developer products with studio product photography, category filter tabs (`All`, `Peripherals`, `Audio`, `Workspace`, `Accessories`), live search, and sorting (`Featured`, `Price`, `Top Rated`).
-- **Exact Integer-Cent Cart Math:** Stores all unit prices and line totals in integer cents (`priceCents`) to avoid JavaScript floating-point display errors across subtotals, discounts (`DEV10` / `SAVE20`), shipping thresholds (free shipping over `$150.00`), 8% estimated tax, and grand totals.
+- **Exact Integer-Paise INR Math:** Stores all unit prices and line totals in integer paise (`pricePaise`) to avoid JavaScript floating-point display errors across subtotals, discounts (`DEV10` / `SAVE500`), shipping thresholds (free shipping over `₹5,000.00`), 18% estimated GST, and grand totals.
 - **Interactive Cart & Persistence:** Increment/decrement quantities, remove items, clear cart, and reflect live item counts in the header cart badge while persisting state in `localStorage`.
 - **Accessible Slide-Out Checkout Drawer:** Smooth slide-over drawer with backdrop overlay, `Escape`/backdrop dismissal, `Tab` focus trapping, empty-cart state, and a simulated checkout confirmation receipt.
 
@@ -34,7 +34,7 @@ task-4-ecommerce-cart/
 │   ├── layout.css       # Responsive product grid & toolbar layout
 │   └── components.css   # Cards, badges, promo controls & slide-out drawer
 ├── js/
-│   ├── products.js      # Product catalog data & formatCents helper
+│   ├── products.js      # Product catalog data (INR) & formatInr helper
 │   ├── cartStore.js     # Centralized cart state, exact math & localStorage sync
 │   ├── drawer.js        # Accessible slide-out drawer & focus trap
 │   ├── render.js        # Store-driven DOM projection for catalog & drawer

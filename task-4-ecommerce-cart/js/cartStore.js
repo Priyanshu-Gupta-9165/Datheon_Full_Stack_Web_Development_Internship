@@ -1,30 +1,30 @@
 /**
  * Centralized state store for product discovery, cart operations, promo discounts,
- * exact integer-cent totals, and localStorage persistence.
+ * exact integer-paise INR totals, and localStorage persistence.
  */
 
-import { PRODUCT_MAP, PRODUCTS, formatCents } from "./products.js";
+import { PRODUCT_MAP, PRODUCTS, formatInr } from "./products.js";
 
 export const CART_STORAGE_KEY = "datheon-devgear-cart-v1";
-export const TAX_RATE = 0.08;
-export const FREE_SHIPPING_THRESHOLD_CENTS = 15000;
-export const STANDARD_SHIPPING_CENTS = 999;
+export const TAX_RATE = 0.18;
+export const FREE_SHIPPING_THRESHOLD_PAISE = 500000; // ₹5,000.00
+export const STANDARD_SHIPPING_PAISE = 19900; // ₹199.00
 
 const PROMO_RULES = {
   DEV10: {
     code: "DEV10",
     label: "DEV10 (10% off)",
-    computeDiscount: (subtotalCents) => Math.round(subtotalCents * 0.1),
+    computeDiscount: (subtotalPaise) => Math.round(subtotalPaise * 0.1),
     validate: () => ({ ok: true }),
   },
-  SAVE20: {
-    code: "SAVE20",
-    label: "SAVE20 ($20 off $100+)",
-    computeDiscount: (subtotalCents) => Math.min(subtotalCents, 2000),
-    validate: (subtotalCents) =>
-      subtotalCents >= 10000
+  SAVE500: {
+    code: "SAVE500",
+    label: "SAVE500 (\u20B9500 off \u20B94,000+)",
+    computeDiscount: (subtotalPaise) => Math.min(subtotalPaise, 50000),
+    validate: (subtotalPaise) =>
+      subtotalPaise >= 400000
         ? { ok: true }
-        : { ok: false, error: "SAVE20 requires a subtotal of at least $100.00." },
+        : { ok: false, error: "SAVE500 requires a subtotal of at least \u20B94,000.00." },
   },
 };
 
@@ -65,7 +65,7 @@ function savePersistedCart(items, promoCode) {
 }
 
 /**
- * Computes exact integer-cent cart breakdown from cart entries and promo code.
+ * Computes exact integer-paise INR cart breakdown from cart entries and promo code.
  */
 export function calculateCartSummary(items, promoCode = "") {
   const detailedItems = items
@@ -75,55 +75,55 @@ export function calculateCartSummary(items, promoCode = "") {
       return {
         ...product,
         quantity: entry.quantity,
-        lineTotalCents: product.priceCents * entry.quantity,
+        lineTotalPaise: product.pricePaise * entry.quantity,
       };
     })
     .filter(Boolean);
 
   const totalItems = detailedItems.reduce((sum, item) => sum + item.quantity, 0);
-  const subtotalCents = detailedItems.reduce((sum, item) => sum + item.lineTotalCents, 0);
+  const subtotalPaise = detailedItems.reduce((sum, item) => sum + item.lineTotalPaise, 0);
 
   let activePromo = "";
   let promoLabel = "";
-  let discountCents = 0;
+  let discountPaise = 0;
 
-  if (promoCode && PROMO_RULES[promoCode] && subtotalCents > 0) {
+  if (promoCode && PROMO_RULES[promoCode] && subtotalPaise > 0) {
     const rule = PROMO_RULES[promoCode];
-    if (rule.validate(subtotalCents).ok) {
+    if (rule.validate(subtotalPaise).ok) {
       activePromo = rule.code;
       promoLabel = rule.label;
-      discountCents = rule.computeDiscount(subtotalCents);
+      discountPaise = rule.computeDiscount(subtotalPaise);
     }
   }
 
-  const discountedSubtotalCents = Math.max(0, subtotalCents - discountCents);
-  const shippingCents =
-    subtotalCents === 0 || discountedSubtotalCents >= FREE_SHIPPING_THRESHOLD_CENTS
+  const discountedSubtotalPaise = Math.max(0, subtotalPaise - discountPaise);
+  const shippingPaise =
+    subtotalPaise === 0 || discountedSubtotalPaise >= FREE_SHIPPING_THRESHOLD_PAISE
       ? 0
-      : STANDARD_SHIPPING_CENTS;
-  const taxCents = Math.round(discountedSubtotalCents * TAX_RATE);
-  const grandTotalCents = discountedSubtotalCents + shippingCents + taxCents;
+      : STANDARD_SHIPPING_PAISE;
+  const taxPaise = Math.round(discountedSubtotalPaise * TAX_RATE);
+  const grandTotalPaise = discountedSubtotalPaise + shippingPaise + taxPaise;
 
-  const amountToFreeShippingCents = Math.max(
+  const amountToFreeShippingPaise = Math.max(
     0,
-    FREE_SHIPPING_THRESHOLD_CENTS - discountedSubtotalCents,
+    FREE_SHIPPING_THRESHOLD_PAISE - discountedSubtotalPaise,
   );
   const shippingProgressPct =
-    subtotalCents === 0
+    subtotalPaise === 0
       ? 0
-      : Math.min(100, Math.round((discountedSubtotalCents / FREE_SHIPPING_THRESHOLD_CENTS) * 100));
+      : Math.min(100, Math.round((discountedSubtotalPaise / FREE_SHIPPING_THRESHOLD_PAISE) * 100));
 
   return {
     items: detailedItems,
     totalItems,
-    subtotalCents,
-    discountCents,
-    shippingCents,
-    taxCents,
-    grandTotalCents,
+    subtotalPaise,
+    discountPaise,
+    shippingPaise,
+    taxPaise,
+    grandTotalPaise,
     activePromo,
     promoLabel,
-    amountToFreeShippingCents,
+    amountToFreeShippingPaise,
     shippingProgressPct,
   };
 }
@@ -140,7 +140,7 @@ export function createStore({
     category: "All",
     searchQuery: "",
     sortBy: "featured",
-    drawerView: "cart", // "cart" | "checkout" | "confirmation"
+    drawerView: "cart",
     lastOrder: null,
   };
 
@@ -156,10 +156,10 @@ export function createStore({
     });
 
     if (state.sortBy === "price-asc") {
-      return [...filtered].sort((a, b) => a.priceCents - b.priceCents);
+      return [...filtered].sort((a, b) => a.pricePaise - b.pricePaise);
     }
     if (state.sortBy === "price-desc") {
-      return [...filtered].sort((a, b) => b.priceCents - a.priceCents);
+      return [...filtered].sort((a, b) => b.pricePaise - a.pricePaise);
     }
     if (state.sortBy === "rating") {
       return [...filtered].sort((a, b) => b.rating - a.rating);
@@ -254,11 +254,11 @@ export function createStore({
 
       const rule = PROMO_RULES[code];
       if (!rule) {
-        return { ok: false, error: `Unknown promo code "${code}". Try DEV10 or SAVE20.` };
+        return { ok: false, error: `Unknown promo code "${code}". Try DEV10 or SAVE500.` };
       }
 
-      const { subtotalCents } = calculateCartSummary(state.items, "");
-      const check = rule.validate(subtotalCents);
+      const { subtotalPaise } = calculateCartSummary(state.items, "");
+      const check = rule.validate(subtotalPaise);
       if (!check.ok) {
         return check;
       }
@@ -320,7 +320,7 @@ export function createStore({
         ref: orderRef,
         customerName: cleanName,
         totalItems: summary.totalItems,
-        grandTotalFormatted: formatCents(summary.grandTotalCents),
+        grandTotalFormatted: formatInr(summary.grandTotalPaise),
       };
       state.drawerView = "confirmation";
       commitCart([], "");
@@ -328,4 +328,3 @@ export function createStore({
     },
   };
 }
-

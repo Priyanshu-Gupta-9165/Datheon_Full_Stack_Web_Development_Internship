@@ -2,7 +2,7 @@
  * Pure DOM rendering layer driven by DevGear store snapshots.
  */
 
-import { formatCents } from "./products.js";
+import { formatInr } from "./products.js";
 
 function createProductCard(product, qtyInCart) {
   const card = document.createElement("article");
@@ -57,7 +57,7 @@ function createProductCard(product, qtyInCart) {
 
   const price = document.createElement("span");
   price.className = "product-price";
-  price.textContent = formatCents(product.priceCents);
+  price.textContent = formatInr(product.pricePaise);
 
   const addBtn = document.createElement("button");
   addBtn.type = "button";
@@ -96,7 +96,7 @@ function createCartItemElement(item) {
 
   const unit = document.createElement("span");
   unit.className = "cart-item-unit";
-  unit.textContent = `${formatCents(item.priceCents)} ea`;
+  unit.textContent = `${formatInr(item.pricePaise)} ea`;
 
   top.append(title, unit);
 
@@ -133,7 +133,7 @@ function createCartItemElement(item) {
 
   const lineTotal = document.createElement("span");
   lineTotal.className = "cart-line-total";
-  lineTotal.textContent = formatCents(item.lineTotalCents);
+  lineTotal.textContent = formatInr(item.lineTotalPaise);
 
   const removeBtn = document.createElement("button");
   removeBtn.type = "button";
@@ -154,14 +154,12 @@ function createCartItemElement(item) {
 export function renderStorefront(snapshot) {
   const { visibleProducts, quantityMap, summary, category, drawerView, lastOrder } = snapshot;
 
-  // Update category tabs
   document.querySelectorAll(".filter-pill").forEach((pill) => {
     const active = pill.getAttribute("data-category") === category;
     pill.classList.toggle("is-active", active);
     pill.setAttribute("aria-pressed", String(active));
   });
 
-  // Render product grid
   const grid = document.getElementById("product-grid");
   const countEl = document.getElementById("catalog-count");
   const emptyEl = document.getElementById("catalog-empty");
@@ -180,7 +178,6 @@ export function renderStorefront(snapshot) {
     emptyEl.hidden = visibleProducts.length > 0;
   }
 
-  // Update header badge
   const cartBadge = document.getElementById("cart-badge");
   const cartTrigger = document.getElementById("cart-trigger");
   if (cartBadge) cartBadge.textContent = String(summary.totalItems);
@@ -191,7 +188,6 @@ export function renderStorefront(snapshot) {
     );
   }
 
-  // Update drawer subtitle & shipping meter
   const drawerSub = document.getElementById("drawer-subtitle");
   if (drawerSub) {
     drawerSub.textContent = `${summary.totalItems} item${summary.totalItems === 1 ? "" : "s"} selected`;
@@ -206,14 +202,13 @@ export function renderStorefront(snapshot) {
     shippingMeter.hidden = !showMeter;
     if (showMeter && shippingText && shippingFill) {
       shippingText.textContent =
-        summary.amountToFreeShippingCents === 0
+        summary.amountToFreeShippingPaise === 0
           ? "Free express shipping unlocked!"
-          : `Add ${formatCents(summary.amountToFreeShippingCents)} more for free express shipping`;
+          : `Add ${formatInr(summary.amountToFreeShippingPaise)} more for free express shipping`;
       shippingFill.style.width = `${summary.shippingProgressPct}%`;
     }
   }
 
-  // Drawer views: empty vs cart vs checkout vs confirmation
   const emptyCartEl = document.getElementById("cart-empty");
   const itemsListEl = document.getElementById("cart-items-list");
   const promoForm = document.getElementById("promo-form");
@@ -247,7 +242,6 @@ export function renderStorefront(snapshot) {
   if (checkoutForm) checkoutForm.hidden = !isCheckout;
   if (drawerFooter) drawerFooter.hidden = isEmpty || isCheckout || isConfirmation;
 
-  // Update summary totals
   const subtotalEl = document.getElementById("summary-subtotal");
   const discountRow = document.getElementById("summary-discount-row");
   const discountLabel = document.getElementById("summary-discount-label");
@@ -256,17 +250,16 @@ export function renderStorefront(snapshot) {
   const taxEl = document.getElementById("summary-tax");
   const totalEl = document.getElementById("summary-total");
 
-  if (subtotalEl) subtotalEl.textContent = formatCents(summary.subtotalCents);
+  if (subtotalEl) subtotalEl.textContent = formatInr(summary.subtotalPaise);
   if (discountRow) {
-    discountRow.hidden = summary.discountCents === 0;
+    discountRow.hidden = summary.discountPaise === 0;
     if (discountLabel) discountLabel.textContent = `Discount (${summary.activePromo})`;
-    if (discountEl) discountEl.textContent = `-${formatCents(summary.discountCents)}`;
+    if (discountEl) discountEl.textContent = `-${formatInr(summary.discountPaise)}`;
   }
   if (shippingEl) {
     shippingEl.textContent =
-      summary.shippingCents === 0 ? "Free" : formatCents(summary.shippingCents);
+      summary.shippingPaise === 0 ? "Free" : formatInr(summary.shippingPaise);
   }
-  if (taxEl) taxEl.textContent = formatCents(summary.taxCents);
-  if (totalEl) totalEl.textContent = formatCents(summary.grandTotalCents);
+  if (taxEl) taxEl.textContent = formatInr(summary.taxPaise);
+  if (totalEl) totalEl.textContent = formatInr(summary.grandTotalPaise);
 }
-

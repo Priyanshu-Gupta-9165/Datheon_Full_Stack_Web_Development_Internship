@@ -1,6 +1,6 @@
 # Datheon Full-Stack Web Development Internship
 
-Repository for deliverables completed during the **DATHEON Full-Stack Web Development Internship** (**Internship ID:** `DT-2026-DLU7N`) by **Priyanshu (Anshu) Gupta**.
+Repository for deliverables completed during the **DATHEON Full-Stack Web Development Internship** (**Internship ID:** `DT-2026-DLU7N`) by **Priyanshu Gupta**.
 
 ## Deliverables
 
