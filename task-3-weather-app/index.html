@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Atmosphere — Real-Time Weather Forecast & Climate Telemetry App powered by async Fetch API and Open-Meteo REST telemetry. DATHEON Internship (DT-2026-DLU7N)."
+  />
+  <meta name="author" content="Priyanshu (Anshu) Gupta" />
+  <meta name="theme-color" content="#090e17" />
+  <title>Atmosphere | Real-Time Weather &amp; Climate Telemetry</title>
+
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    (function () {
+      try {
+        var saved =
+          localStorage.getItem("weather-theme") ||
+          localStorage.getItem("taskflow-theme") ||
+          localStorage.getItem("portfolio-theme");
+        var prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
+        var theme = saved === "light" || saved === "dark" ? saved : prefersLight ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (err) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">WX</span>
+        <div class="brand-copy">
+          <span class="brand-title">Atmosphere</span>
+          <span class="brand-subtitle">Climate Telemetry &middot; DT-2026-DLU7N</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a
+          class="header-link"
+          href="https://priyanshu-gupta-9165.github.io/Datheon_Full_Stack_Web_Development_Internship/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Portfolio (Task 1)
+        </a>
+        <a
+          class="header-link"
+          href="https://priyanshu-gupta-9165.github.io/Datheon_Full_Stack_Web_Development_Internship/task-2-task-manager/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          TaskFlow (Task 2)
+        </a>
+
+        <div class="unit-switch" role="group" aria-label="Temperature and wind unit">
+          <button
+            id="unit-c-btn"
+            class="unit-btn is-active"
+            type="button"
+            data-unit="metric"
+            aria-pressed="true"
+          >
+            &deg;C
+          </button>
+          <button
+            id="unit-f-btn"
+            class="unit-btn"
+            type="button"
+            data-unit="imperial"
+            aria-pressed="false"
+          >
+            &deg;F
+          </button>
+        </div>
+
+        <button
+          id="theme-toggle"
+          class="icon-btn"
+          type="button"
+          aria-label="Switch color theme"
+          aria-pressed="false"
+        >
+          <svg
+            class="icon-sun"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <svg
+            class="icon-moon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <span class="theme-label">Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-content" tabindex="-1">
+    <!-- Search & Geolocation Control Bar -->
+    <section class="search-panel" aria-labelledby="search-heading">
+      <div class="search-top-row">
+        <div>
+          <p class="eyebrow">Task 3 &middot; Async REST Telemetry</p>
+          <h1 id="search-heading" class="page-title">Weather Forecast &amp; Climate Telemetry</h1>
+        </div>
+        <span class="api-pill">Open-Meteo REST API &middot; Live</span>
+      </div>
+
+      <form id="search-form" class="search-form" novalidate>
+        <div class="search-input-wrap">
+          <label class="sr-only" for="city-input">Search city name</label>
+          <input
+            id="city-input"
+            name="city"
+            type="search"
+            class="search-input"
+            placeholder="Search city (e.g., Varanasi, Chandigarh, Bengaluru, Tokyo)..."
+            autocomplete="off"
+            aria-describedby="search-error"
+          />
+          <button id="search-btn" class="btn btn-primary" type="submit">
+            Search Weather
+          </button>
+        </div>
+
+        <div class="search-secondary-actions">
+          <button id="locate-btn" class="btn btn-secondary" type="button">
+            Use My Location
+          </button>
+          <button id="refresh-btn" class="btn btn-ghost" type="button">
+            Refresh
+          </button>
+        </div>
+      </form>
+
+      <p id="search-error" class="field-error" role="alert" hidden></p>
+
+      <div class="recent-row">
+        <span class="recent-label">Quick Cities:</span>
+        <div id="recent-cities" class="recent-chips" role="group" aria-label="Quick and recent cities"></div>
+      </div>
+    </section>
+
+    <!-- Loading Indicator Banner -->
+    <div id="loading-banner" class="loading-banner" role="status" aria-live="polite" hidden>
+      <span class="spinner" aria-hidden="true"></span>
+      <span id="loading-text">Fetching live atmospheric telemetry...</span>
+    </div>
+
+    <!-- Resilient Error Banner -->
+    <div id="error-banner" class="error-banner" role="alert" hidden>
+      <div class="error-copy">
+        <strong id="error-title" class="error-title">Unable to fetch telemetry</strong>
+        <p id="error-message" class="error-message"></p>
+      </div>
+      <div class="error-actions">
+        <button id="retry-btn" class="btn btn-secondary btn-sm" type="button">Retry</button>
+        <button id="dismiss-error-btn" class="btn btn-ghost btn-sm" type="button">Dismiss</button>
+      </div>
+    </div>
+
+    <!-- Live Telemetry Dashboard -->
+    <section
+      id="telemetry-dashboard"
+      class="telemetry-dashboard"
+      aria-label="Live weather telemetry"
+      aria-busy="false"
+      hidden
+    >
+      <!-- Hero Current Conditions + 6 Climate Metrics -->
+      <div class="telemetry-top-grid">
+        <article class="panel current-card">
+          <div class="current-header">
+            <div>
+              <h2 id="loc-name" class="location-name">--</h2>
+              <p id="loc-meta" class="location-meta">--</p>
+            </div>
+            <div class="coord-badge-group">
+              <span id="loc-coords" class="mono-badge">--</span>
+              <span id="obs-time" class="obs-time">Updated --</span>
+            </div>
+          </div>
+
+          <div class="current-main">
+            <div class="current-temp-block">
+              <div id="current-icon" class="current-icon" aria-hidden="true"></div>
+              <div>
+                <p id="current-temp" class="current-temp">--</p>
+                <p id="current-condition" class="current-condition">--</p>
+              </div>
+            </div>
+
+            <div class="current-submetrics">
+              <div class="submetric-pill">
+                <span class="submetric-label">Feels Like</span>
+                <strong id="feels-like" class="submetric-value">--</strong>
+              </div>
+              <div class="submetric-pill">
+                <span class="submetric-label">Today High / Low</span>
+                <strong id="today-range" class="submetric-value">--</strong>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6 Climate Telemetry Metric Tiles -->
+        <div class="metrics-grid" aria-label="Climate telemetry metrics">
+          <article class="metric-card">
+            <span class="metric-label">Relative Humidity</span>
+            <strong id="metric-humidity" class="metric-value">--</strong>
+            <span class="metric-note">2m atmospheric moisture</span>
+          </article>
+
+          <article class="metric-card">
+            <span class="metric-label">Wind Speed</span>
+            <strong id="metric-wind" class="metric-value">--</strong>
+            <span id="metric-wind-dir" class="metric-note">Direction --</span>
+          </article>
+
+          <article class="metric-card">
+            <span class="metric-label">Surface Pressure</span>
+            <strong id="metric-pressure" class="metric-value">--</strong>
+            <span class="metric-note">Barometric reading</span>
+          </article>
+
+          <article class="metric-card">
+            <span class="metric-label">Cloud Cover</span>
+            <strong id="metric-clouds" class="metric-value">--</strong>
+            <span class="metric-note">Total sky fraction</span>
+          </article>
+
+          <article class="metric-card">
+            <span class="metric-label">Precipitation</span>
+            <strong id="metric-precip" class="metric-value">--</strong>
+            <span class="metric-note">Current interval</span>
+          </article>
+
+          <article class="metric-card">
+            <span class="metric-label">Peak UV Index</span>
+            <strong id="metric-uv" class="metric-value">--</strong>
+            <span class="metric-note">Daily maximum solar UV</span>
+          </article>
+        </div>
+      </div>
+
+      <!-- Hourly Telemetry Strip -->
+      <section class="panel forecast-panel" aria-labelledby="hourly-heading">
+        <div class="panel-header">
+          <h2 id="hourly-heading" class="panel-title">Next 12 Hours Telemetry</h2>
+          <span class="panel-subtitle">Hourly temperature &amp; precipitation probability</span>
+        </div>
+        <div id="hourly-list" class="hourly-strip" role="list"></div>
+      </section>
+
+      <!-- 7-Day Forecast Grid -->
+      <section class="panel forecast-panel" aria-labelledby="daily-heading">
+        <div class="panel-header">
+          <h2 id="daily-heading" class="panel-title">7-Day Outlook</h2>
+          <span class="panel-subtitle">Daily high/low temperature envelope &amp; rain risk</span>
+        </div>
+        <div id="daily-list" class="daily-grid" role="list"></div>
+      </section>
+    </section>
+
+    <noscript>
+      <p class="noscript-note">
+        JavaScript is required to fetch and render real-time weather telemetry.
+      </p>
+    </noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        Priyanshu (Anshu) Gupta &middot; DATHEON Full-Stack Web Development Internship
+        (<code>DT-2026-DLU7N</code>)
+      </p>
+      <p>Live weather data via Open-Meteo REST API (no private keys exposed)</p>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

@@ -7,6 +7,7 @@ on:
     paths:
       - "task-1-portfolio/**"
       - "task-2-task-manager/**"
+      - "task-3-weather-app/**"
       - ".github/workflows/deploy-task-1.yml"
   workflow_dispatch:
 
@@ -32,11 +33,12 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Assemble static bundle for Task 1 and Task 2
+      - name: Assemble static bundle for Tasks 1, 2, and 3
         run: |
-          mkdir -p _site/task-2-task-manager
+          mkdir -p _site/task-2-task-manager _site/task-3-weather-app
           cp -r task-1-portfolio/. _site/
           cp -r task-2-task-manager/. _site/task-2-task-manager/
+          cp -r task-3-weather-app/. _site/task-3-weather-app/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
