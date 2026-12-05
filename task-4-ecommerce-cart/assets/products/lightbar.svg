@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="LED Monitor Light Bar">
-  <rect width="320" height="200" rx="16" fill="#0f172a" />
-  <polygon points="86,78 234,78 264,158 56,158" fill="#fbbf24" opacity="0.16" />
-  <rect x="74" y="66" width="172" height="14" rx="7" fill="#1e293b" stroke="#2dd4bf" stroke-width="2.5" />
-  <rect x="148" y="52" width="24" height="16" rx="4" fill="#38bdf8" />
-  <rect x="92" y="156" width="136" height="8" rx="4" fill="#334155" />
-</svg>

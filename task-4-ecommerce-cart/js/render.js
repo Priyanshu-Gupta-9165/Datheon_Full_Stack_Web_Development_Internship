@@ -17,7 +17,7 @@ function createProductCard(product, qtyInCart) {
   img.src = product.image;
   img.alt = product.title;
   img.width = 320;
-  img.height = 200;
+  img.height = 180;
   img.loading = "lazy";
 
   const catBadge = document.createElement("span");
@@ -269,3 +269,4 @@ export function renderStorefront(snapshot) {
   if (taxEl) taxEl.textContent = formatCents(summary.taxCents);
   if (totalEl) totalEl.textContent = formatCents(summary.grandTotalCents);
 }
+

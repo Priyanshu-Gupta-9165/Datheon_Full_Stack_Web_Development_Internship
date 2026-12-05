@@ -384,7 +384,7 @@
 
 .product-media {
   position: relative;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   background-color: var(--bg-elevated);
   border-bottom: 1px solid var(--border-subtle);
   overflow: hidden;
@@ -865,3 +865,4 @@
 .checkout-btn {
   flex: 1;
 }
+

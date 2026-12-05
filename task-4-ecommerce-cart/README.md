@@ -16,7 +16,7 @@ Task 4 deliverable for the **DATHEON Full-Stack Web Development Internship** (**
 
 ## Key Features
 
-- **Product Discovery:** Responsive grid of 8 curated developer products with SVG product artwork, category filter tabs (`All`, `Peripherals`, `Audio`, `Workspace`, `Accessories`), live search, and sorting (`Featured`, `Price`, `Top Rated`).
+- **Product Discovery:** Responsive grid of 8 curated developer products with studio product photography, category filter tabs (`All`, `Peripherals`, `Audio`, `Workspace`, `Accessories`), live search, and sorting (`Featured`, `Price`, `Top Rated`).
 - **Exact Integer-Cent Cart Math:** Stores all unit prices and line totals in integer cents (`priceCents`) to avoid JavaScript floating-point display errors across subtotals, discounts (`DEV10` / `SAVE20`), shipping thresholds (free shipping over `$150.00`), 8% estimated tax, and grand totals.
 - **Interactive Cart & Persistence:** Increment/decrement quantities, remove items, clear cart, and reflect live item counts in the header cart badge while persisting state in `localStorage`.
 - **Accessible Slide-Out Checkout Drawer:** Smooth slide-over drawer with backdrop overlay, `Escape`/backdrop dismissal, `Tab` focus trapping, empty-cart state, and a simulated checkout confirmation receipt.
@@ -27,7 +27,7 @@ Task 4 deliverable for the **DATHEON Full-Stack Web Development Internship** (**
 task-4-ecommerce-cart/
 ├── assets/
 │   ├── favicon.svg
-│   └── products/        # Custom SVG product artwork
+│   └── products/        # Studio product photos (JPG)
 ├── css/
 │   ├── tokens.css       # Design tokens & dark/light theme variables
 │   ├── base.css         # Reset, typography & accessibility helpers
@@ -56,3 +56,4 @@ python -m http.server 5500 --directory task-4-ecommerce-cart
 ```
 
 Then open the printed `localhost` URL in your browser.
+

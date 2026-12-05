@@ -10,7 +10,7 @@ export const PRODUCTS = [
     priceCents: 12999,
     rating: 4.9,
     description: "Hot-swappable gasket-mount keyboard with PBT keycaps and tri-mode wireless.",
-    image: "./assets/products/keyboard.svg",
+    image: "./assets/products/keyboard.jpg",
   },
   {
     id: "ergo-wireless-mouse",
@@ -19,7 +19,7 @@ export const PRODUCTS = [
     priceCents: 6450,
     rating: 4.7,
     description: "8,000 DPI optical sensor, silent micro-switches, and multi-host Bluetooth switching.",
-    image: "./assets/products/mouse.svg",
+    image: "./assets/products/mouse.jpg",
   },
   {
     id: "anc-studio-headphones",
@@ -28,7 +28,7 @@ export const PRODUCTS = [
     priceCents: 17900,
     rating: 4.8,
     description: "Hybrid active noise cancellation, 45-hour battery, and low-latency USB-C audio.",
-    image: "./assets/products/headphones.svg",
+    image: "./assets/products/headphones.jpg",
   },
   {
     id: "usb-condenser-mic",
@@ -37,7 +37,7 @@ export const PRODUCTS = [
     priceCents: 8999,
     rating: 4.6,
     description: "Cardioid broadcast capsule with hardware mute touch ring and zero-latency monitoring.",
-    image: "./assets/products/microphone.svg",
+    image: "./assets/products/microphone.jpg",
   },
   {
     id: "aluminum-laptop-stand",
@@ -46,7 +46,7 @@ export const PRODUCTS = [
     priceCents: 4950,
     rating: 4.8,
     description: "Anodized aluminum ergonomic stand with ventilated tray and silicone contact pads.",
-    image: "./assets/products/stand.svg",
+    image: "./assets/products/stand.jpg",
   },
   {
     id: "monitor-light-bar",
@@ -55,7 +55,7 @@ export const PRODUCTS = [
     priceCents: 7495,
     rating: 4.9,
     description: "Zero-glare optical desk illumination with stepless warm-to-cool wireless dial.",
-    image: "./assets/products/lightbar.svg",
+    image: "./assets/products/lightbar.jpg",
   },
   {
     id: "thunderbolt-usb-hub",
@@ -64,7 +64,7 @@ export const PRODUCTS = [
     priceCents: 5899,
     rating: 4.7,
     description: "Dual 4K HDMI, 100W Power Delivery pass-through, Gigabit Ethernet, and SD 4.0 reader.",
-    image: "./assets/products/hub.svg",
+    image: "./assets/products/hub.jpg",
   },
   {
     id: "merino-desk-mat",
@@ -73,7 +73,7 @@ export const PRODUCTS = [
     priceCents: 3499,
     rating: 4.8,
     description: "Extra-wide acoustic wool-felt mat with stitched edges and anti-slip base.",
-    image: "./assets/products/deskmat.svg",
+    image: "./assets/products/deskmat.jpg",
   },
 ];
 
@@ -92,3 +92,4 @@ export function formatCents(cents) {
   const rem = String(abs % 100).padStart(2, "0");
   return `${sign}$${dollars.toLocaleString("en-US")}.${rem}`;
 }
+
