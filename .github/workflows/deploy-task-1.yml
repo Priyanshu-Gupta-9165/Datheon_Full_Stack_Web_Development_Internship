@@ -28,12 +28,13 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Assemble static bundle for Tasks 1, 2, and 3
+      - name: Assemble static bundle for Tasks 1, 2, 3, and 4
         run: |
-          mkdir -p _site/task-2-task-manager _site/task-3-weather-app
+          mkdir -p _site/task-2-task-manager _site/task-3-weather-app _site/task-4-ecommerce-cart
           cp -r task-1-portfolio/. _site/
           cp -r task-2-task-manager/. _site/task-2-task-manager/
           cp -r task-3-weather-app/. _site/task-3-weather-app/
+          cp -r task-4-ecommerce-cart/. _site/task-4-ecommerce-cart/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

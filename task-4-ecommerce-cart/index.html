@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="DevGear Store — E-Commerce Product Catalog & Interactive Shopping Cart with integer-cent pricing math, localStorage persistence, and accessible slide-out checkout drawer."
+  />
+  <meta name="author" content="Priyanshu (Anshu) Gupta" />
+  <meta name="theme-color" content="#0b0f17" />
+  <title>DevGear Store | Developer Hardware Catalog &amp; Cart</title>
+
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    (function () {
+      try {
+        var saved =
+          localStorage.getItem("devgear-theme") ||
+          localStorage.getItem("weather-theme") ||
+          localStorage.getItem("taskflow-theme") ||
+          localStorage.getItem("portfolio-theme");
+        var prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
+        var theme = saved === "light" || saved === "dark" ? saved : prefersLight ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (err) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to product catalog</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">DG</span>
+        <div class="brand-copy">
+          <span class="brand-title">DevGear Store</span>
+          <span class="brand-subtitle">Task 4 &middot; E-Commerce &amp; Cart</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a
+          class="header-link"
+          href="https://priyanshu-gupta-9165.github.io/Datheon_Full_Stack_Web_Development_Internship/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Portfolio (Task 1)
+        </a>
+
+        <button
+          id="theme-toggle"
+          class="icon-btn"
+          type="button"
+          aria-label="Switch color theme"
+          aria-pressed="false"
+        >
+          <svg
+            class="icon-sun"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <svg
+            class="icon-moon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <span class="theme-label">Light</span>
+        </button>
+
+        <button
+          id="cart-trigger"
+          class="cart-trigger-btn"
+          type="button"
+          aria-label="Open shopping cart, 0 items"
+          aria-controls="cart-drawer"
+          aria-expanded="false"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="8" cy="21" r="1"></circle>
+            <circle cx="19" cy="21" r="1"></circle>
+            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
+          </svg>
+          <span class="cart-trigger-label">Cart</span>
+          <span id="cart-badge" class="cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-content" tabindex="-1">
+    <!-- Hero Banner & Promo Info -->
+    <section class="store-hero" aria-labelledby="store-title">
+      <div class="store-hero-copy">
+        <p class="eyebrow">Task 4 &middot; E-Commerce State &amp; Checkout</p>
+        <h1 id="store-title" class="page-title">Developer Workspace Essentials</h1>
+        <p class="store-subtitle">
+          Precision peripherals, audio gear, and desk ergonomics. Free express shipping on orders
+          over <strong>$150.00</strong> &mdash; try promo code <code>DEV10</code> for 10% off.
+        </p>
+      </div>
+      <div class="store-hero-meta">
+        <span class="meta-chip">8 Curated Products</span>
+        <span class="meta-chip">Exact Integer-Cent Math</span>
+        <span class="meta-chip">Persisted in localStorage</span>
+      </div>
+    </section>
+
+    <!-- Catalog Filter & Search Controls -->
+    <section class="catalog-toolbar" aria-label="Filter and search catalog">
+      <div id="category-tabs" class="category-tabs" role="group" aria-label="Filter products by category">
+        <button class="filter-pill is-active" type="button" data-category="All" aria-pressed="true">
+          All
+        </button>
+        <button class="filter-pill" type="button" data-category="Peripherals" aria-pressed="false">
+          Peripherals
+        </button>
+        <button class="filter-pill" type="button" data-category="Audio" aria-pressed="false">
+          Audio
+        </button>
+        <button class="filter-pill" type="button" data-category="Workspace" aria-pressed="false">
+          Workspace
+        </button>
+        <button class="filter-pill" type="button" data-category="Accessories" aria-pressed="false">
+          Accessories
+        </button>
+      </div>
+
+      <div class="search-sort-controls">
+        <label class="sr-only" for="product-search">Search products</label>
+        <input
+          id="product-search"
+          type="search"
+          class="field-input search-input"
+          placeholder="Search gear (e.g., Keyboard, USB-C)..."
+          autocomplete="off"
+        />
+
+        <label class="sr-only" for="product-sort">Sort products</label>
+        <select id="product-sort" class="field-input sort-select">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="catalog-status-row">
+      <p id="catalog-count" class="catalog-count">Showing 8 products</p>
+      <p id="store-toast" class="store-toast" role="status" aria-live="polite"></p>
+    </div>
+
+    <!-- Product Grid -->
+    <section aria-labelledby="catalog-heading">
+      <h2 id="catalog-heading" class="sr-only">Product Catalog</h2>
+      <div id="product-grid" class="product-grid"></div>
+
+      <div id="catalog-empty" class="empty-catalog" hidden>
+        <p class="empty-title">No products match your search</p>
+        <p class="empty-desc">Try clearing the search query or switching back to All categories.</p>
+        <button id="reset-filters-btn" class="btn btn-secondary" type="button">Reset Filters</button>
+      </div>
+    </section>
+
+    <noscript>
+      <p class="noscript-note">
+        JavaScript is required to filter products, update cart quantities, and calculate totals.
+      </p>
+    </noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        Priyanshu (Anshu) Gupta &middot; DATHEON Full-Stack Web Development Internship
+        (<code>DT-2026-DLU7N</code>)
+      </p>
+      <p>Cart &amp; theme state automatically synced to <code>localStorage</code></p>
+    </div>
+  </footer>
+
+  <!-- Slide-Out Checkout Drawer Backdrop -->
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+
+  <!-- Slide-Out Shopping Cart & Checkout Drawer -->
+  <aside
+    id="cart-drawer"
+    class="cart-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawer-title"
+    aria-hidden="true"
+    tabindex="-1"
+  >
+    <header class="drawer-header">
+      <div>
+        <h2 id="drawer-title" class="drawer-title">Your Cart</h2>
+        <p id="drawer-subtitle" class="drawer-subtitle">0 items selected</p>
+      </div>
+
+      <button
+        id="drawer-close-btn"
+        class="icon-btn drawer-close"
+        type="button"
+        aria-label="Close shopping cart drawer"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Free Shipping Progress Bar -->
+    <div id="shipping-meter" class="shipping-meter" hidden>
+      <p id="shipping-meter-text" class="shipping-meter-text"></p>
+      <div class="shipping-track">
+        <div id="shipping-fill" class="shipping-fill"></div>
+      </div>
+    </div>
+
+    <div class="drawer-body">
+      <!-- Empty Cart View -->
+      <div id="cart-empty" class="cart-empty">
+        <p class="empty-title">Your cart is empty</p>
+        <p class="empty-desc">
+          Add mechanical keyboards, audio gear, or workspace accessories to start checking out.
+        </p>
+        <button id="browse-catalog-btn" class="btn btn-primary" type="button">
+          Browse Catalog
+        </button>
+      </div>
+
+      <!-- Active Cart Items View -->
+      <ul id="cart-items-list" class="cart-items-list" aria-label="Shopping cart items"></ul>
+
+      <!-- Promo Code Form -->
+      <form id="promo-form" class="promo-form" hidden novalidate>
+        <label for="promo-input" class="sr-only">Promo code</label>
+        <input
+          id="promo-input"
+          type="text"
+          class="field-input promo-input"
+          placeholder="Promo code (e.g. DEV10)"
+          autocomplete="off"
+        />
+        <button type="submit" class="btn btn-secondary btn-sm">Apply</button>
+        <button id="remove-promo-btn" type="button" class="btn btn-ghost btn-sm" hidden>
+          Remove
+        </button>
+      </form>
+      <p id="promo-feedback" class="promo-feedback" role="status" aria-live="polite" hidden></p>
+
+      <!-- Simulated Checkout Form (step 2 inside drawer) -->
+      <form id="checkout-form" class="checkout-form" hidden novalidate>
+        <div class="checkout-form-header">
+          <h3>Express Checkout Details</h3>
+          <button id="back-to-cart-btn" type="button" class="btn-link">Back to items</button>
+        </div>
+
+        <div class="form-field">
+          <label for="customer-name" class="field-label">Full Name *</label>
+          <input
+            id="customer-name"
+            type="text"
+            class="field-input"
+            placeholder="Priyanshu Gupta"
+            required
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="customer-email" class="field-label">Email Address *</label>
+          <input
+            id="customer-email"
+            type="email"
+            class="field-input"
+            placeholder="anshugupta6320@gmail.com"
+            required
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="customer-address" class="field-label">Shipping City / Address *</label>
+          <input
+            id="customer-address"
+            type="text"
+            class="field-input"
+            placeholder="Varanasi, Uttar Pradesh"
+            required
+          />
+        </div>
+
+        <p id="checkout-error" class="field-error" role="alert" hidden></p>
+
+        <button type="submit" class="btn btn-primary btn-full">
+          Place Simulated Order
+        </button>
+      </form>
+
+      <!-- Simulated Order Confirmation Receipt -->
+      <div id="order-confirmation" class="order-confirmation" hidden>
+        <span class="confirm-badge">Order Confirmed</span>
+        <h3 class="confirm-title">Thank you for your order!</h3>
+        <p id="confirm-ref" class="confirm-ref"></p>
+        <p id="confirm-summary" class="confirm-summary"></p>
+        <button id="continue-shopping-btn" class="btn btn-primary btn-full" type="button">
+          Continue Shopping
+        </button>
+      </div>
+    </div>
+
+    <!-- Totals & Checkout Trigger Footer -->
+    <footer id="drawer-footer" class="drawer-footer" hidden>
+      <dl class="summary-rows">
+        <div class="summary-row">
+          <dt>Subtotal</dt>
+          <dd id="summary-subtotal">$0.00</dd>
+        </div>
+        <div id="summary-discount-row" class="summary-row summary-discount" hidden>
+          <dt id="summary-discount-label">Discount</dt>
+          <dd id="summary-discount">-$0.00</dd>
+        </div>
+        <div class="summary-row">
+          <dt>Shipping</dt>
+          <dd id="summary-shipping">$0.00</dd>
+        </div>
+        <div class="summary-row">
+          <dt>Estimated Tax (8%)</dt>
+          <dd id="summary-tax">$0.00</dd>
+        </div>
+        <div class="summary-row summary-total">
+          <dt>Total</dt>
+          <dd id="summary-total">$0.00</dd>
+        </div>
+      </dl>
+
+      <div class="drawer-footer-actions">
+        <button id="clear-cart-btn" class="btn btn-ghost" type="button">Clear</button>
+        <button id="proceed-checkout-btn" class="btn btn-primary checkout-btn" type="button">
+          Proceed to Checkout
+        </button>
+      </div>
+    </footer>
+  </aside>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="USB-C Studio Microphone">
+  <rect width="320" height="200" rx="16" fill="#0f172a" />
+  <rect x="136" y="38" width="48" height="80" rx="24" fill="#1e293b" stroke="#2dd4bf" stroke-width="3" />
+  <line x1="144" y1="62" x2="176" y2="62" stroke="#38bdf8" stroke-width="2" />
+  <line x1="144" y1="76" x2="176" y2="76" stroke="#38bdf8" stroke-width="2" />
+  <line x1="144" y1="90" x2="176" y2="90" stroke="#38bdf8" stroke-width="2" />
+  <path d="M124 94v12a36 36 0 0 0 72 0V94" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" />
+  <line x1="160" y1="142" x2="160" y2="164" stroke="#94a3b8" stroke-width="4" />
+  <rect x="128" y="162" width="64" height="8" rx="4" fill="#2dd4bf" />
+</svg>

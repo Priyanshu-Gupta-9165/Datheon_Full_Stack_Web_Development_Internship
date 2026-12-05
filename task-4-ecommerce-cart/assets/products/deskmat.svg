@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Felt Wool Desk Mat">
+  <rect width="320" height="200" rx="16" fill="#0f172a" />
+  <rect x="44" y="54" width="232" height="96" rx="10" fill="#1e293b" stroke="#2dd4bf" stroke-width="2.5" />
+  <rect x="52" y="62" width="216" height="80" rx="6" fill="none" stroke="#334155" stroke-dasharray="6 4" stroke-width="1.5" />
+  <rect x="218" y="122" width="36" height="12" rx="3" fill="#38bdf8" opacity="0.8" />
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Thunderbolt USB-C Dock">
+  <rect width="320" height="200" rx="16" fill="#0f172a" />
+  <rect x="56" y="76" width="208" height="54" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5" />
+  <rect x="76" y="96" width="24" height="12" rx="4" fill="#0b1120" stroke="#2dd4bf" stroke-width="1.5" />
+  <rect x="110" y="96" width="24" height="12" rx="4" fill="#0b1120" stroke="#2dd4bf" stroke-width="1.5" />
+  <rect x="144" y="94" width="32" height="16" rx="3" fill="#0b1120" stroke="#94a3b8" stroke-width="1.5" />
+  <rect x="186" y="94" width="32" height="16" rx="3" fill="#0b1120" stroke="#94a3b8" stroke-width="1.5" />
+  <circle cx="240" cy="103" r="4" fill="#2dd4bf" />
+</svg>

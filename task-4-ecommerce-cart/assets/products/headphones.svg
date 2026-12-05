@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Studio Wireless Headphones">
+  <rect width="320" height="200" rx="16" fill="#0f172a" />
+  <circle cx="160" cy="105" r="68" fill="#1e293b" opacity="0.5" />
+  <path d="M104 114V98a56 56 0 0 1 112 0v16" fill="none" stroke="#38bdf8" stroke-width="9" stroke-linecap="round" />
+  <rect x="88" y="102" width="24" height="48" rx="11" fill="#0b1120" stroke="#2dd4bf" stroke-width="3" />
+  <rect x="208" y="102" width="24" height="48" rx="11" fill="#0b1120" stroke="#2dd4bf" stroke-width="3" />
+</svg>
