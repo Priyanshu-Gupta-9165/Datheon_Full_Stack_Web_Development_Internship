@@ -18,7 +18,7 @@ function createProductCard(product, qtyInCart) {
   img.alt = product.title;
   img.width = 320;
   img.height = 180;
-  img.loading = "lazy";
+  img.decoding = "async";
 
   const catBadge = document.createElement("span");
   catBadge.className = "product-cat-badge";

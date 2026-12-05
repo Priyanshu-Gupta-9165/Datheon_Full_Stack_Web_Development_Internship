@@ -113,6 +113,12 @@
   width: 2.5rem;
 }
 
+@media (min-width: 48rem) {
+  .nav-toggle {
+    display: none;
+  }
+}
+
 .hamburger {
   display: flex;
   flex-direction: column;
