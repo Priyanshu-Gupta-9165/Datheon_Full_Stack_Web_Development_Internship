@@ -4,9 +4,10 @@ Repository for deliverables completed during the **DATHEON Full-Stack Web Develo
 
 ## Deliverables
 
-| Week | Module | Description | Live URL |
+| Task | Module | Description | Live URL |
 | :--- | :--- | :--- | :--- |
-| Week 1 | [`task-1-portfolio/`](./task-1-portfolio/README.md) | Personal Developer Portfolio & Project Showcase | [Live Portfolio](https://priyanshu-gupta-9165.github.io/Datheon_Full_Stack_Web_Development_Internship/) |
+| Task 1 | [`task-1-portfolio/`](./task-1-portfolio/README.md) | Personal Developer Portfolio &amp; Project Showcase | [Live Portfolio](https://priyanshu-gupta-9165.github.io/Datheon_Full_Stack_Web_Development_Internship/) |
+| Task 2 | [`task-2-task-manager/`](./task-2-task-manager/README.md) | Dynamic Task Manager &amp; Productivity Tracker (CRUD + `localStorage`) | [Live Task Manager](https://priyanshu-gupta-9165.github.io/Datheon_Full_Stack_Web_Development_Internship/task-2-task-manager/) |
 
 ## Repository Structure
 
@@ -14,8 +15,14 @@ Repository for deliverables completed during the **DATHEON Full-Stack Web Develo
 Datheon_Full_Stack_Web_Development_Internship/
 ├── .github/
 │   └── workflows/
-│       └── deploy-task-1.yml   # Automated GitHub Pages CI/CD pipeline
-├── task-1-portfolio/           # Week 1: Responsive developer portfolio
+│       └── deploy-task-1.yml     # Automated GitHub Pages CI/CD pipeline
+├── task-1-portfolio/             # Task 1: Responsive developer portfolio
+│   ├── assets/
+│   ├── css/
+│   ├── js/
+│   ├── index.html
+│   └── README.md
+├── task-2-task-manager/          # Task 2: Dynamic CRUD task manager
 │   ├── assets/
 │   ├── css/
 │   ├── js/
@@ -27,7 +34,7 @@ Datheon_Full_Stack_Web_Development_Internship/
 
 ## CI/CD Deployment
 
-Pushes to `main` touching `task-1-portfolio/` automatically trigger [`.github/workflows/deploy-task-1.yml`](./.github/workflows/deploy-task-1.yml) to deploy `task-1-portfolio/` to GitHub Pages.
+Pushes to `main` touching `task-1-portfolio/` or `task-2-task-manager/` automatically trigger [`.github/workflows/deploy-task-1.yml`](./.github/workflows/deploy-task-1.yml) to deploy both projects cleanly to GitHub Pages.
 
 ## Connect
 

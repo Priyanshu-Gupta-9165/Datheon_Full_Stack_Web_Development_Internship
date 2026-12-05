@@ -16,4 +16,5 @@ Thumbs.db
 # Build & Cache
 dist/
 build/
+_site/
 .cache/

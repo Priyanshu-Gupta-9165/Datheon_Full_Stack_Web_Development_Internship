@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Dynamic Task Manager & Productivity Tracker — Client-side CRUD application with localStorage persistence. DATHEON Full Stack Web Development Internship (DT-2026-DLU7N)."
+  />
+  <meta name="author" content="Priyanshu (Anshu) Gupta" />
+  <meta name="theme-color" content="#0b0f17" />
+  <title>TaskFlow | Dynamic Task Manager &amp; Productivity Tracker</title>
+
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Prevent theme flash before initial render -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("taskflow-theme") || localStorage.getItem("portfolio-theme");
+        var prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
+        var theme = saved === "light" || saved === "dark" ? saved : prefersLight ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (err) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+
+  <!-- Modular CSS3 Stylesheets -->
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">TF</span>
+        <div class="brand-copy">
+          <span class="brand-title">TaskFlow</span>
+          <span class="brand-subtitle">Productivity Tracker &middot; DT-2026-DLU7N</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a
+          class="header-link"
+          href="https://priyanshu-gupta-9165.github.io/Datheon_Full_Stack_Web_Development_Internship/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Portfolio (Task 1)
+        </a>
+
+        <a
+          class="header-link"
+          href="https://github.com/Priyanshu-Gupta-9165/Datheon_Full_Stack_Web_Development_Internship"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
+
+        <button
+          id="theme-toggle"
+          class="icon-btn"
+          type="button"
+          aria-label="Switch color theme"
+          aria-pressed="false"
+        >
+          <svg
+            class="icon-sun"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <svg
+            class="icon-moon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <span class="theme-label">Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-content" tabindex="-1">
+    <!-- Dashboard Hero & Productivity Metrics -->
+    <section class="overview-section" aria-labelledby="dashboard-title">
+      <div class="overview-header">
+        <div>
+          <p class="eyebrow">Task 2 &middot; Core Engineering (CRUD + localStorage)</p>
+          <h1 id="dashboard-title" class="page-title">Dynamic Task Manager</h1>
+        </div>
+
+        <div class="overview-actions">
+          <button id="load-samples-btn" class="btn btn-secondary" type="button">
+            Load Sample Tasks
+          </button>
+          <button id="clear-completed-btn" class="btn btn-ghost" type="button" disabled>
+            Clear Completed
+          </button>
+        </div>
+      </div>
+
+      <div class="stats-grid" aria-label="Productivity summary">
+        <article class="stat-card">
+          <span class="stat-label">Total Tasks</span>
+          <strong id="stat-total" class="stat-value">0</strong>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">Active</span>
+          <strong id="stat-active" class="stat-value stat-accent">0</strong>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">Completed</span>
+          <strong id="stat-completed" class="stat-value stat-success">0</strong>
+        </article>
+
+        <article class="stat-card stat-progress-card">
+          <div class="stat-progress-top">
+            <span class="stat-label">Completion Rate</span>
+            <strong id="stat-rate" class="stat-rate">0%</strong>
+          </div>
+          <div
+            id="completion-progressbar"
+            class="progress-track"
+            role="progressbar"
+            aria-label="Task completion percentage"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Main CRUD Workspace -->
+    <div class="workspace-grid">
+      <!-- Create Task Panel -->
+      <section class="panel create-panel" aria-labelledby="create-heading">
+        <div class="panel-header">
+          <h2 id="create-heading" class="panel-title">Create Task</h2>
+          <span class="panel-badge">Auto-saved</span>
+        </div>
+
+        <form id="create-task-form" class="task-form" novalidate>
+          <div class="form-field">
+            <label for="task-title" class="field-label">
+              Task Title <span class="required-mark" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="task-title"
+              name="title"
+              type="text"
+              class="field-input"
+              placeholder="e.g., Implement REST API validation"
+              maxlength="140"
+              autocomplete="off"
+              aria-describedby="title-error"
+              required
+            />
+            <p id="title-error" class="field-error" role="alert" hidden></p>
+          </div>
+
+          <div class="form-field">
+            <label for="task-notes" class="field-label">Notes (Optional)</label>
+            <textarea
+              id="task-notes"
+              name="notes"
+              class="field-input field-textarea"
+              rows="3"
+              maxlength="400"
+              placeholder="Acceptance criteria, subtasks, or reminders..."
+            ></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="task-priority" class="field-label">Priority</label>
+              <select id="task-priority" name="priority" class="field-input">
+                <option value="high">High</option>
+                <option value="medium" selected>Medium</option>
+                <option value="low">Low</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="task-category" class="field-label">Category</label>
+              <select id="task-category" name="category" class="field-input">
+                <option value="Engineering" selected>Engineering</option>
+                <option value="Study">Study</option>
+                <option value="Planning">Planning</option>
+                <option value="Personal">Personal</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="task-due-date" class="field-label">Due Date (Optional)</label>
+            <input id="task-due-date" name="dueDate" type="date" class="field-input" />
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">
+            <span>Add Task</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- Task List & Controls Panel -->
+      <section class="panel list-panel" aria-labelledby="tasks-heading">
+        <div class="list-toolbar">
+          <div class="list-heading-row">
+            <h2 id="tasks-heading" class="panel-title">Tasks</h2>
+            <p id="status-feedback" class="status-feedback" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="controls-bar">
+            <div class="filter-tabs" role="group" aria-label="Filter tasks by status">
+              <button
+                id="filter-all"
+                class="filter-tab is-active"
+                type="button"
+                data-filter="all"
+                aria-pressed="true"
+              >
+                All <span id="count-all" class="filter-count">0</span>
+              </button>
+              <button
+                id="filter-active"
+                class="filter-tab"
+                type="button"
+                data-filter="active"
+                aria-pressed="false"
+              >
+                Active <span id="count-active" class="filter-count">0</span>
+              </button>
+              <button
+                id="filter-completed"
+                class="filter-tab"
+                type="button"
+                data-filter="completed"
+                aria-pressed="false"
+              >
+                Completed <span id="count-completed" class="filter-count">0</span>
+              </button>
+            </div>
+
+            <div class="search-sort-group">
+              <input
+                id="task-search"
+                type="search"
+                class="field-input search-input"
+                placeholder="Search tasks..."
+                aria-label="Search tasks by title, notes, or category"
+              />
+
+              <select id="task-sort" class="field-input sort-select" aria-label="Sort tasks">
+                <option value="newest">Newest first</option>
+                <option value="priority">Priority (High &rarr; Low)</option>
+                <option value="dueDate">Due date</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <ul id="task-list" class="task-list" aria-label="Task items"></ul>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <p id="empty-title" class="empty-title">No tasks yet</p>
+          <p id="empty-desc" class="empty-desc">
+            Create your first task using the form or load sample tasks to test CRUD controls.
+          </p>
+        </div>
+
+        <noscript>
+          <p class="noscript-note">
+            JavaScript is required to manage tasks and persist state to localStorage.
+          </p>
+        </noscript>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        Priyanshu (Anshu) Gupta &middot; DATHEON Full-Stack Web Development Internship
+        (<code>DT-2026-DLU7N</code>)
+      </p>
+      <p class="footer-storage">Client-side state synced automatically to <code>localStorage</code></p>
+    </div>
+  </footer>
+
+  <!-- Accessible Edit Task Modal -->
+  <dialog id="edit-modal" class="edit-modal" aria-labelledby="edit-modal-title">
+    <form id="edit-task-form" class="modal-surface" novalidate>
+      <header class="modal-header">
+        <h2 id="edit-modal-title" class="modal-title">Edit Task</h2>
+        <button
+          id="edit-close-btn"
+          class="icon-btn modal-close"
+          type="button"
+          aria-label="Close edit modal"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </header>
+
+      <div class="modal-body">
+        <input id="edit-task-id" type="hidden" />
+
+        <div class="form-field">
+          <label for="edit-title" class="field-label">
+            Task Title <span class="required-mark" aria-hidden="true">*</span>
+          </label>
+          <input
+            id="edit-title"
+            type="text"
+            class="field-input"
+            maxlength="140"
+            aria-describedby="edit-title-error"
+            required
+          />
+          <p id="edit-title-error" class="field-error" role="alert" hidden></p>
+        </div>
+
+        <div class="form-field">
+          <label for="edit-notes" class="field-label">Notes</label>
+          <textarea
+            id="edit-notes"
+            class="field-input field-textarea"
+            rows="3"
+            maxlength="400"
+          ></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="edit-priority" class="field-label">Priority</label>
+            <select id="edit-priority" class="field-input">
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="edit-category" class="field-label">Category</label>
+            <select id="edit-category" class="field-input">
+              <option value="Engineering">Engineering</option>
+              <option value="Study">Study</option>
+              <option value="Planning">Planning</option>
+              <option value="Personal">Personal</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="edit-due-date" class="field-label">Due Date</label>
+          <input id="edit-due-date" type="date" class="field-input" />
+        </div>
+      </div>
+
+      <footer class="modal-footer">
+        <button id="edit-cancel-btn" class="btn btn-ghost" type="button">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

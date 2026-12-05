@@ -1,4 +1,4 @@
-name: Deploy Task 1 Portfolio to GitHub Pages
+name: Deploy Internship Deliverables to GitHub Pages
 
 on:
   push:
@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "task-1-portfolio/**"
+      - "task-2-task-manager/**"
       - ".github/workflows/deploy-task-1.yml"
   workflow_dispatch:
 
@@ -31,10 +32,16 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload Task 1 Portfolio artifact
+      - name: Assemble static bundle for Task 1 and Task 2
+        run: |
+          mkdir -p _site/task-2-task-manager
+          cp -r task-1-portfolio/. _site/
+          cp -r task-2-task-manager/. _site/task-2-task-manager/
+
+      - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./task-1-portfolio
+          path: ./_site
 
       - name: Deploy to GitHub Pages
         id: deployment
